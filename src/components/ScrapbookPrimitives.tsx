@@ -150,6 +150,7 @@ export function PolaroidPhoto({
       style={{ "--rotation": `${rotation}deg` } as CSSProperties}
       data-paper
       data-float
+      data-photo
     >
       <TapeDecoration tone={rotation > 0 ? "pink" : "sage"} />
       <div

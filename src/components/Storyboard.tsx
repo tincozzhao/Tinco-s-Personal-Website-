@@ -258,6 +258,35 @@ export function Storyboard({ content }: StoryboardProps) {
           ease: "sine.inOut",
         });
       });
+
+      gsap.utils.toArray<HTMLElement>("[data-photo]").forEach((photo) => {
+        gsap.set(photo, {
+          "--paint-cover": 0,
+          "--paint-opacity": 0,
+        });
+
+        ScrollTrigger.create({
+          trigger: photo,
+          start: "top top+=12%",
+          end: "bottom top",
+          onLeave: () => {
+            gsap.to(photo, {
+              "--paint-cover": 1,
+              "--paint-opacity": 1,
+              duration: 0.72,
+              ease: "power2.inOut",
+            });
+          },
+          onEnterBack: () => {
+            gsap.to(photo, {
+              "--paint-cover": 0,
+              "--paint-opacity": 0,
+              duration: 0.55,
+              ease: "power2.out",
+            });
+          },
+        });
+      });
     }, root);
 
     return () => context.revert();
