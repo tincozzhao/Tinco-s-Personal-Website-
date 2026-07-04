@@ -6,7 +6,6 @@
  */
 
 export type Theme = "ivory" | "blue" | "coral" | "ink";
-export type CharacterStage = "small" | "growing" | "making" | "present";
 
 export interface ImagePlaceholder {
   label: string;
@@ -23,8 +22,8 @@ export interface Chapter {
   title: string;
   story: string;
   theme: Theme;
-  characterStage: CharacterStage;
   image: ImagePlaceholder;
+  cameoImage: ImagePlaceholder;
   highlights: string[];
 }
 
@@ -37,6 +36,11 @@ export interface Project {
   tools: string[];
   outcome: string;
   image: ImagePlaceholder;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
 }
 
 export interface SiteContent {
@@ -52,7 +56,7 @@ export interface SiteContent {
     title: string;
     note: string;
     emailLabel: string;
-    socialLinks: string[];
+    socialLinks: SocialLink[];
   };
 }
 
@@ -60,7 +64,7 @@ export const siteContent: SiteContent = {
   name: "Tinco Zhao",
   monogram: "TZ",
   introduction:
-    "Hi! I'm currently a Senior at Arcadia High School in Arcadia, California. I'm love exploring new ideas and shareing projects with peers to make a difference in my community.",
+    "Hi! I'm currently a Senior at Arcadia High School in Arcadia, California. I love exploring new ideas and shareing projects with peers to make a difference in my community.",
   scrollPrompt: "SCROLL TO GROW",
   skipLabel: "SKIP TO PRESENT",
   chapters: [
@@ -73,12 +77,17 @@ export const siteContent: SiteContent = {
       story:
         "I was born in Hangzhou, China, and spent most of my childhood traveling within Asia! Now, I'm exploring a career pathway in STEM in the US!",
       theme: "ivory",
-      characterStage: "small",
       image: {
         label: "Me at local boba shop",
         path: "/boba.JPG",
         alt: "Replace with a description of your childhood photograph",
         aspectRatio: "4/5",
+      },
+      cameoImage: {
+        label: "Little me in Hangzhou, China",
+        path: "/3159.JPG",
+        alt: "Picture of me as a child in Hangzhou, China",
+        aspectRatio: "3/4",
       },
       highlights: ["Artist", "Content Creator", "Student Leader"],
     },
@@ -91,11 +100,16 @@ export const siteContent: SiteContent = {
       story:
         "Transitioning out of the pandemic, I learned to explore my opportunities as a student and creator online. In the process, I discovered a love for online creation as well as WEB Development and design, as well as activities like Dance and Stagecraft.",
       theme: "blue",
-      characterStage: "growing",
       image: {
         label: "[LEARNING PHOTO]",
         path: "/stagecraft.jpg",
         alt: "Replace with a description of your learning",
+        aspectRatio: "3/4",
+      },
+      cameoImage: {
+        label: "My First Programmed Webpage!",
+        path: "/firstwebpage.png",
+        alt: "Replace with a small supporting learning photo",
         aspectRatio: "3/4",
       },
       highlights: ["Digital Art", "Dance", "HTML & CSS"],
@@ -105,16 +119,21 @@ export const siteContent: SiteContent = {
       navLabel: "Work",
       eyebrow: "CHAPTER 03 / MAKING THINGS",
       yearLabel: "2026- FTC ROBOTICS REGIONALS",
-      title: "IDEAS INTO\nTHINGS YOU\nCAN FEEL",
+      title: "RECENT\nACTIVITIES\n",
       story:
         "Through my passion in content creation and web development, I branched out my interests in programming in an FTC robotics team, and led as a student leader in multiple Media non-profits.",
       theme: "coral",
-      characterStage: "making",
       image: {
         label: "[WORKSPACE PHOTO]",
         path: "/2026.JPG",
         alt: "Replace with a description of your workspace photograph",
         aspectRatio: "16/10",
+      },
+      cameoImage: {
+        label: "OVERVIEW OF MY RECENT ROBOT",
+        path: "/robotoverview.png",
+        alt: "A picture of my recent robot for the 2026-2027 FTC season",
+        aspectRatio: "3/4",
       },
       highlights: ["Java", "Graphic Design", "Leadership"],
     },
@@ -127,12 +146,17 @@ export const siteContent: SiteContent = {
       story:
         "I'm currently exploring new opportunities in content creation, and STEM fields. I'm excited to connect with like-minded individuals and collaborate on projects that make a positive impact.",
       theme: "ink",
-      characterStage: "present",
       image: {
         label: "Renfaire 2026",
         path: "/renfaire.PNG",
         alt: "Photo of me at the Renfaire 2026 event, holding a sword.",
         aspectRatio: "4/5",
+      },
+      cameoImage: {
+        label: "IMAGE OF MY Original Character, Feng",
+        path: "/feng.png",
+        alt: "Replace with a small supporting present-day photo",
+        aspectRatio: "3/4",
       },
       highlights: ["Digital Art", "AI Crowdfunding", "Machine Learning"],
     },
@@ -189,6 +213,15 @@ export const siteContent: SiteContent = {
     title: "LET'S\nCONNECT.",
     note: "Questions & Concerns?",
     emailLabel: "zhaaot@gmail.com",
-    socialLinks: ["Tinco Zhao on LinkedIn", "@4kanee_ on Instagram"],
+    socialLinks: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/tinco-zhao/",
+      },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/4kanee_/",
+      },
+    ],
   },
 };

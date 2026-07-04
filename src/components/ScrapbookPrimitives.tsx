@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import type { Chapter, ImagePlaceholder } from "@/content/siteContent";
-import { Character } from "./Character";
 import styles from "./Storyboard.module.css";
 
 interface ClassNameProps {
@@ -87,7 +86,6 @@ export function BotanicalCollage({
       aria-hidden="true"
       data-float
     >
-      <span className={styles.botanicalSwatch} />
       {images.map((src, pieceIndex) => (
         <span
           className={`${styles.botanicalPiece} ${pieceClasses[pieceIndex]}`}
@@ -106,9 +104,6 @@ export function BotanicalCollage({
           />
         </span>
       ))}
-      <figcaption>
-        FLORA ARCHIVE / {String(index + 1).padStart(2, "0")}
-      </figcaption>
     </figure>
   );
 }
@@ -238,14 +233,12 @@ export function StoryChapter({
           rotation={index % 2 === 0 ? 3 : -3}
         />
 
-        <div className={styles.characterCameo} data-paper data-float>
-          <TapeDecoration tone="beige" />
-          <Character
-            stage={chapter.characterStage}
-            label={`${chapter.title.replaceAll("\n", " ")} placeholder character`}
-          />
-          <span className={styles.cameoCaption}>a little portrait of becoming</span>
-        </div>
+        <PolaroidPhoto
+          image={chapter.cameoImage}
+          caption={chapter.cameoImage.label}
+          className={styles.characterCameo}
+          rotation={index % 2 === 0 ? 2.5 : -2}
+        />
 
         <PaperCard className={styles.storyCard}>
           <span className={styles.dateStamp}>{chapter.yearLabel}</span>
@@ -277,11 +270,7 @@ export function StoryChapter({
           </div>
         )}
 
-        {skipLabel && (
-          <a className={styles.skipPresent} href="#present">
-            {skipLabel} ↘
-          </a>
-        )}
+    
       </ScrapbookPage>
     </section>
   );

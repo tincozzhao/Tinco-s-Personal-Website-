@@ -436,11 +436,13 @@
   right: 27%;
   bottom: 10%;
   width: clamp(160px, 17vw, 235px);
-  height: clamp(270px, 30vw, 400px);
-  padding: 1rem 1rem 2.4rem;
-  background: var(--soft-beige);
-  box-shadow: var(--shadow-photo);
-  transform: rotate(2.5deg);
+  padding: 0.65rem 0.65rem 1.1rem;
+}
+
+.characterCameo .polaroidImage {
+  background:
+    radial-gradient(circle at 50% 42%, rgb(232 200 208 / 38%), transparent 34%),
+    var(--sage);
 }
 
 .characterWrap {
@@ -586,9 +588,16 @@
 .introNote {
   position: absolute;
   z-index: 8;
-  top: 54%;
-  left: 43%;
-  width: 20%;
+  top: 51%;
+  left: 36%;
+  width: 19%;
+  padding: 0.65rem 0.85rem 0.85rem;
+  background: rgb(248 244 239 / 78%);
+  box-shadow: 0 10px 24px rgb(76 74 67 / 8%);
+}
+
+.introNote p {
+  font-size: clamp(1rem, 1.45vw, 1.32rem);
 }
 
 .scrollCue {
@@ -625,18 +634,6 @@
   margin: 0;
   pointer-events: none;
   isolation: isolate;
-}
-
-.botanicalSwatch {
-  position: absolute;
-  z-index: -1;
-  top: 13%;
-  right: 10%;
-  width: 42%;
-  aspect-ratio: 1;
-  background: rgb(232 200 208 / 42%);
-  box-shadow: 0 14px 30px rgb(76 74 67 / 7%);
-  transform: rotate(3deg);
 }
 
 .botanicalPiece {
@@ -839,12 +836,6 @@
   height: 45%;
 }
 
-.botanicalCollage_project .botanicalSwatch {
-  top: 21%;
-  right: 18%;
-  background: rgb(197 204 184 / 56%);
-}
-
 .botanicalCollage_project .botanicalPiecePrimary {
   top: -18%;
   right: -7%;
@@ -972,10 +963,10 @@
   top: 18%;
   left: 6%;
   font-family: var(--headline);
-  font-size: clamp(7rem, 17vw, 17rem);
+  font-size: clamp(5rem, 12vw, 11rem);
   font-weight: 500;
-  line-height: 0.62;
-  letter-spacing: -0.065em;
+  line-height: 0.72;
+  letter-spacing: -0.055em;
 }
 
 .contact h2 span {
@@ -1025,6 +1016,17 @@
   letter-spacing: 0.08em;
 }
 
+.contactDetails a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
+}
+
+.contactDetails a:hover,
+.contactDetails a:focus-visible {
+  color: var(--faded-rose);
+}
+
 .contactNote {
   position: absolute;
   z-index: 6;
@@ -1038,12 +1040,6 @@
   right: -4%;
   width: min(56vw, 820px);
   height: 62%;
-}
-
-.botanicalCollage_contact .botanicalSwatch {
-  top: 17%;
-  right: 22%;
-  background: rgb(197 204 184 / 52%);
 }
 
 .botanicalCollage_contact .botanicalPiecePrimary {
@@ -1128,9 +1124,9 @@
   }
 
   .introNote {
-    top: 48%;
-    left: 48%;
-    width: 25%;
+    top: 51%;
+    left: 35%;
+    width: 23%;
   }
 
   .projectPage {
@@ -1249,7 +1245,6 @@
     z-index: 7;
     order: 3;
     width: 52%;
-    height: 310px;
     align-self: flex-start;
     margin-top: -7rem;
   }
@@ -1339,8 +1334,8 @@
   .contact h2 {
     z-index: 5;
     order: 2;
-    font-size: clamp(5rem, 26vw, 7rem);
-    line-height: 0.68;
+    font-size: clamp(4rem, 18vw, 5.7rem);
+    line-height: 0.76;
   }
 
   .contact h2 span:nth-child(2) {

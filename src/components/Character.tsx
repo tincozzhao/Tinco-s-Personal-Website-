@@ -1,5 +1,6 @@
-import type { CharacterStage } from "@/content/siteContent";
 import styles from "./Storyboard.module.css";
+
+type CharacterStage = "small" | "growing" | "making" | "present";
 
 interface CharacterProps {
   stage: CharacterStage;

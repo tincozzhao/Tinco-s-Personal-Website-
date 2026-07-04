@@ -271,7 +271,7 @@ export function Storyboard({ content }: StoryboardProps) {
               index={5}
               variant="contact"
             />
-            <TapeDecoration tone="pink" className={styles.contactTape} />
+
             <p className={styles.contactEyebrow}>{content.contact.eyebrow}</p>
             <h2>
               {content.contact.title.split("\n").map((line) => (
@@ -283,7 +283,15 @@ export function Storyboard({ content }: StoryboardProps) {
               <span>{content.contact.emailLabel}</span>
               <ul>
                 {content.contact.socialLinks.map((link) => (
-                  <li key={link}>{link}</li>
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </PaperCard>
@@ -292,7 +300,7 @@ export function Storyboard({ content }: StoryboardProps) {
             </JournalNote>
             <div className={styles.footerLine}>
               <span>{content.name}</span>
-              <span>PERSONAL JOURNAL / [2026]</span>
+             
             </div>
           </ScrapbookPage>
         </section>
