@@ -21,6 +21,55 @@ interface StoryboardProps {
   content: SiteContent;
 }
 
+function ProjectMoreInfoImage({ project }: { project: Project }) {
+  const href = project.moreInfoHref.trim();
+  const image = (
+    <PolaroidPhoto
+      image={project.image}
+      caption={`${project.title} · selected memory`}
+      className={styles.dialogImage}
+      rotation={-1}
+    />
+  );
+
+  if (!href) {
+    return image;
+  }
+
+  return (
+    <a
+      className={styles.dialogImageLink}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open more information about ${project.title}`}
+    >
+      {image}
+      <span className={styles.moreInfoHint} aria-hidden="true">
+        <span>click for more info</span>
+        <svg viewBox="0 0 132 118" focusable="false">
+          <defs>
+            <marker
+              id={`more-info-arrow-${project.id}`}
+              markerHeight="8"
+              markerWidth="8"
+              orient="auto"
+              refX="7"
+              refY="4"
+            >
+              <path d="M0 0 8 4 0 8 2.4 4Z" />
+            </marker>
+          </defs>
+          <path
+            d="M113 16c18 36 7 76-31 90-19 7-42 3-61-8"
+            markerEnd={`url(#more-info-arrow-${project.id})`}
+          />
+        </svg>
+      </span>
+    </a>
+  );
+}
+
 function ProjectDialog({
   project,
   onClose,
@@ -62,12 +111,7 @@ function ProjectDialog({
           </button>
           <p className={styles.dialogNumber}>ENTRY NO. {project.number}</p>
           <h2 id={`dialog-${project.id}`}>{project.title}</h2>
-          <PolaroidPhoto
-            image={project.image}
-            caption={`${project.title} · selected memory`}
-            className={styles.dialogImage}
-            rotation={-1}
-          />
+          <ProjectMoreInfoImage project={project} />
           <div className={styles.dialogGrid}>
             <PaperCard>
               <p className={styles.detailLabel}>THE SHORT VERSION</p>
@@ -253,7 +297,6 @@ export function Storyboard({ content }: StoryboardProps) {
               index={index}
               introduction={index === 0 ? content.introduction : undefined}
               scrollPrompt={index === 0 ? content.scrollPrompt : undefined}
-              skipLabel={index === 0 ? content.skipLabel : undefined}
             />
             {chapter.id === "work" && (
               <MemorySection

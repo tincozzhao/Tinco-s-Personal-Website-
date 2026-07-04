@@ -266,7 +266,7 @@
 
 .chapterHeading h1 span:nth-child(2) {
   margin-left: 7%;
-  color: var(--faded-rose);
+  color: var(--ink);
   font-style: italic;
   font-weight: 400;
 }
@@ -920,6 +920,73 @@
   margin: 0 auto 3rem;
 }
 
+.dialogImageLink {
+  position: relative;
+  display: block;
+  width: min(60%, 520px);
+  margin: 0 auto;
+  color: var(--ink);
+}
+
+.dialogImageLink .dialogImage {
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+.moreInfoHint {
+  position: absolute;
+  top: -1.1rem;
+  right: 0.5rem;
+  z-index: 14;
+  width: clamp(128px, 15vw, 190px);
+  height: clamp(112px, 13vw, 160px);
+  color: var(--faded-rose);
+  font-family: var(--hand);
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(0.25rem, 0.15rem) scale(0.96) rotate(2deg);
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease;
+}
+
+.moreInfoHint span {
+  position: absolute;
+  top: 0;
+  right: -0.2rem;
+  width: 100%;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 0.82;
+  text-align: center;
+  transform: rotate(28deg);
+}
+
+.moreInfoHint svg {
+  position: absolute;
+  right: 2.1rem;
+  bottom: 0.2rem;
+  width: 56%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5.5;
+}
+
+.moreInfoHint marker path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.dialogImageLink:hover .moreInfoHint,
+.dialogImageLink:focus-visible .moreInfoHint {
+  opacity: 1;
+  transform: translate(0, 0) scale(1) rotate(2deg);
+}
+
 .dialogGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1380,6 +1447,26 @@
 
   .dialogImage {
     width: 84%;
+  }
+
+  .dialogImageLink {
+    width: 84%;
+  }
+
+  .moreInfoHint {
+    top: -0.55rem;
+    right: 0.25rem;
+    width: 126px;
+    height: 108px;
+  }
+
+  .moreInfoHint span {
+    font-size: 1.28rem;
+  }
+
+  .moreInfoHint svg {
+    right: 1.55rem;
+    width: 54%;
   }
 
   .footerLine {

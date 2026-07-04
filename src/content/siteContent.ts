@@ -35,6 +35,7 @@ export interface Project {
   role: string;
   tools: string[];
   outcome: string;
+  moreInfoHref: string;
   image: ImagePlaceholder;
 }
 
@@ -48,7 +49,6 @@ export interface SiteContent {
   monogram: string;
   introduction: string;
   scrollPrompt: string;
-  skipLabel: string;
   chapters: Chapter[];
   projects: Project[];
   contact: {
@@ -64,9 +64,8 @@ export const siteContent: SiteContent = {
   name: "Tinco Zhao",
   monogram: "TZ",
   introduction:
-    "Hi! I'm currently a Senior at Arcadia High School in Arcadia, California. I love exploring new ideas and shareing projects with peers to make a difference in my community.",
+    "Hi! I'm currently a Senior at Arcadia High School in Arcadia, California. I love exploring new ideas and sharing projects with peers to make a difference in my community.",
   scrollPrompt: "SCROLL TO GROW",
-  skipLabel: "SKIP TO PRESENT",
   chapters: [
     {
       id: "story",
@@ -101,7 +100,7 @@ export const siteContent: SiteContent = {
         "Transitioning out of the pandemic, I learned to explore my opportunities as a student and creator online. In the process, I discovered a love for online creation as well as WEB Development and design, as well as activities like Dance and Stagecraft.",
       theme: "blue",
       image: {
-        label: "[LEARNING PHOTO]",
+        label: "Beginning Stagecraft 2024",
         path: "/stagecraft.jpg",
         alt: "Replace with a description of your learning",
         aspectRatio: "3/4",
@@ -170,6 +169,7 @@ export const siteContent: SiteContent = {
       role: "Developer",
       tools: ["AI Chatbot", "AP Score Predictor", "TO-DO List"],
       outcome: "Inspired from early 2000s designs, I created an online study tool to help high school students prepare for AP exams through a customizable task list, AI chatbot, and AP score predictor.",
+      moreInfoHref: "https://tincozzhao.github.io/Study-Chatbot---Grade-Calculator/",
       image: {
         label: "[PROJECT IMAGE 01]",
         path: "/gradecalculator.png",
@@ -180,15 +180,16 @@ export const siteContent: SiteContent = {
     {
       id: "project-two",
       number: "02",
-      title: "[PROJECT TITLE 02]",
-      summary: "[A ONE-SENTENCE DESCRIPTION OF THIS PROJECT.]",
-      role: "[YOUR ROLE AND RESPONSIBILITIES]",
-      tools: ["[TOOL 01]", "[TOOL 02]", "[TOOL 03]"],
-      outcome: "[DESCRIBE THE RESULT, IMPACT, OR WHAT YOU LEARNED.]",
+      title: "AI Typing Game",
+      summary: "An AI-powered typing game that generates customized challenges for the user",
+      role: "Programmer & Designer",
+      tools: ["VS Code", "Github", "Gemini API"],
+      outcome: "This project was created to target users who have trouble typing due to hand disabilities, or for practice in general.",
+      moreInfoHref: "",
       image: {
-        label: "[PROJECT IMAGE 02]",
-        path: "",
-        alt: "Replace with a description of project two",
+        label: "TapTension",
+        path: "/AITypingGame.png",
+        alt: "A Picture of the homescreen of TapTension ",
         aspectRatio: "16/10",
       },
     },
@@ -200,6 +201,7 @@ export const siteContent: SiteContent = {
       role: "Team Captain & Lead Programmer",
       tools: ["Android Studio", "Java", "Robot Controller App"],
       outcome: "As a team captain and lead programmer, I led the team to design and program a robot for the 2026-2027 FTC season. We competed in regional competitions and advanced to state-level events, showcasing our skills in robotics and teamwork.",
+      moreInfoHref: "",
       image: {
         label: "Robotics Team Photo",
         path: "/gamma.JPG",

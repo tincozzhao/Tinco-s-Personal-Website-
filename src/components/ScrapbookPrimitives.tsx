@@ -194,13 +194,11 @@ export function StoryChapter({
   index,
   introduction,
   scrollPrompt,
-  skipLabel,
 }: {
   chapter: Chapter;
   index: number;
   introduction?: string;
   scrollPrompt?: string;
-  skipLabel?: string;
 }) {
   const chapterNumber = String(index + 1).padStart(2, "0");
   const titleLines = chapter.title.split("\n");
@@ -270,7 +268,7 @@ export function StoryChapter({
           </div>
         )}
 
-    
+      
       </ScrapbookPage>
     </section>
   );
