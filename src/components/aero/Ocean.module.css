@@ -1,0 +1,158 @@
+/* Fish, reef plants and swim lanes that live inside the background world. */
+
+/* ---------- fish ---------- */
+
+.tail {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: tailWag 0.9s ease-in-out infinite alternate;
+}
+
+.lane {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0;
+}
+
+.swimmer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--fish-size, 5rem);
+  animation: swimRight var(--swim, 60s) linear var(--delay, 0s) infinite;
+}
+
+.swimmer[data-dir="left"] {
+  animation-name: swimLeft;
+}
+
+.swimmer[data-dir="left"] .fishBody {
+  transform: scaleX(-1);
+}
+
+.bob {
+  display: block;
+  animation: fishBob var(--bob, 5s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.fishBody {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 6px rgb(0 60 100 / 22%));
+}
+
+.far {
+  opacity: 0.55;
+  filter: blur(1.2px) saturate(0.8);
+}
+
+.school {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.2rem 0.6rem;
+}
+
+.school > :nth-child(2n) {
+  translate: 0.6rem 0.5rem;
+}
+
+/* ---------- reef ---------- */
+
+.reefSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.anemone {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: anemoneSway 6s ease-in-out infinite alternate;
+}
+
+.weed {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: weedSway 7s ease-in-out infinite alternate;
+}
+
+.fan {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fanSway 11s ease-in-out infinite alternate;
+}
+
+.reefCaustics {
+  mix-blend-mode: soft-light;
+  opacity: 0.3;
+  animation: reefLight 12s ease-in-out infinite alternate;
+}
+
+@keyframes reefLight {
+  to { transform: translate(-40px, 8px); opacity: 0.4; }
+}
+
+.sandRipples {
+  fill: none;
+  stroke: #c79a4e;
+  stroke-opacity: 0.35;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes tailWag {
+  from { transform: skewY(-9deg) scaleX(0.92); }
+  to { transform: skewY(9deg) scaleX(1.04); }
+}
+
+@keyframes swimRight {
+  from { transform: translateX(-20vw); }
+  to { transform: translateX(120vw); }
+}
+
+@keyframes swimLeft {
+  from { transform: translateX(120vw); }
+  to { transform: translateX(-20vw); }
+}
+
+@keyframes fishBob {
+  to { transform: translateY(1.6rem); }
+}
+
+@keyframes anemoneSway {
+  from { transform: skewX(-6deg); }
+  to { transform: skewX(6deg); }
+}
+
+@keyframes weedSway {
+  from { transform: skewX(-8deg); }
+  to { transform: skewX(8deg); }
+}
+
+@keyframes fanSway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}
+
+@media (max-width: 760px) {
+  .lane[data-mobile="hide"] { display: none; }
+  .swimmer { width: calc(var(--fish-size, 5rem) * 0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tail, .bob, .anemone, .weed, .fan, .reefCaustics {
+    animation: none;
+  }
+
+  /* fish stay put, spread across the water */
+  .swimmer {
+    animation: none;
+    transform: translateX(var(--rest, 40vw));
+  }
+}

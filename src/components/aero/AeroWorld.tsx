@@ -9,6 +9,7 @@ import { GalleryGrid, PhotoLightbox, type GalleryPhoto } from "./Photos";
 import { AeroWindow } from "./Aero";
 import {
   ChapterSection,
+  BottomSection,
   ContactSection,
   ENTERED_KEY,
   Hero,
@@ -57,22 +58,22 @@ export function AeroWorld({ content }: { content: SiteContent }) {
   }, [content]);
 
   const navItems = useMemo<NavItem[]>(() => {
-    const items: NavItem[] = [{ id: "home", label: "Home", icon: "home", tip: "Back to the welcome screen" }];
+    const items: NavItem[] = [{ id: "home", label: "home", icon: "home", tip: "back to the top" }];
     lifeChapters.forEach((chapter) => {
       items.push({
         id: chapter.id,
         label: chapter.navLabel,
         icon: chapterNavIcons[chapter.id] ?? "star",
-        tip: `${chapter.eyebrow} · ${chapter.yearLabel}`,
+        tip: chapter.yearLabel,
       });
     });
-    items.push({ id: "projects", label: "Projects", icon: "folder", tip: "Projects & Experiences" });
-    items.push({ id: "photos", label: "Photos", icon: "photos", tip: "Every photo in one gallery" });
+    items.push({ id: "projects", label: "projects", icon: "folder", tip: "stuff i've made" });
+    items.push({ id: "photos", label: "photos", icon: "photos", tip: "my photo album" });
     items.push({
       id: "contact",
-      label: presentChapter?.navLabel ?? "Contact",
+      label: presentChapter?.navLabel ?? "say hi",
       icon: "mail",
-      tip: "Email, LinkedIn and Instagram",
+      tip: "email, linkedin and instagram",
     });
     return items;
   }, [lifeChapters, presentChapter]);
@@ -123,7 +124,7 @@ export function AeroWorld({ content }: { content: SiteContent }) {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const target = entry.target as HTMLElement;
-          const id = target.id === "present" ? "contact" : target.id;
+          const id = target.id === "present" || target.id === "bottom" ? "contact" : target.id;
           setActive(id);
           if (target.dataset.year) setBadge(target.dataset.year);
         });
@@ -213,9 +214,9 @@ export function AeroWorld({ content }: { content: SiteContent }) {
         <ProjectsSection projects={content.projects} onSelect={setSelectedProject} year={lastLifeYear} />
 
         <section className={styles.photos} id="photos" data-section data-year={lastLifeYear} aria-labelledby="photos-title">
-          <AeroWindow title="Photo Gallery" icon="photos" status={`${photos.length} pictures`} bodyClassName={styles.photosBody}>
+          <AeroWindow title="my photo album" icon="photos" status={`${photos.length} pictures`} bodyClassName={styles.photosBody}>
             <h2 className={styles.sectionTitle} id="photos-title">
-              <AeroIcon name="camera" size={40} /> Memories
+              <AeroIcon name="camera" size={28} /> some of my favorite memories
             </h2>
             <GalleryGrid photos={photos} onOpen={setLightboxIndex} />
           </AeroWindow>
@@ -230,6 +231,7 @@ export function AeroWorld({ content }: { content: SiteContent }) {
         )}
 
         <ContactSection content={content} />
+        <BottomSection year={presentChapter?.yearLabel} />
       </main>
 
       <Taskbar name={content.name} monogram={content.monogram} />

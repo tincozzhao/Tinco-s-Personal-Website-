@@ -15,6 +15,8 @@ export interface ImagePlaceholder {
   path: string;
   alt: string;
   aspectRatio: `${number}/${number}`;
+  /** Optional sticker (transparent image) that pops onto the photo in the viewer. */
+  sticker?: string;
 }
 
 export interface Chapter {
@@ -70,25 +72,25 @@ export const siteContent: SiteContent = {
   monogram: "TZ",
   introduction:
     "Hi! I'm currently a Senior at Arcadia High School in Arcadia, California. I love exploring new ideas and sharing projects with peers to make a difference in my community.",
-  scrollPrompt: "SCROLL TO GROW",
+  scrollPrompt: "scroll down :)",
   chapters: [
     {
       id: "story",
-      navLabel: "Story",
-      eyebrow: "CHAPTER 01 / THE BEGINNING",
+      navLabel: "my story",
+      eyebrow: "chapter 1 – where it all started",
       yearLabel: "2015",
-      title: "MY\nEARLY\nLIFE",
+      title: "my early life",
       story:
         "I was born in Hangzhou, China, and spent most of my childhood traveling within Asia! Now, I'm exploring a career pathway in STEM in the US!",
       theme: "ivory",
       image: {
-        label: "Me at local boba shop",
+        label: "me at a local boba shop",
         path: "/images/photos/boba.webp",
-        alt: "Replace with a description of your childhood photograph",
+        alt: "Me at a local boba shop",
         aspectRatio: "4/5",
       },
       cameoImage: {
-        label: "Little me in Hangzhou, China",
+        label: "little me in hangzhou, china",
         path: "/images/photos/little-me.webp",
         alt: "Picture of me as a child in Hangzhou, China",
         aspectRatio: "3/4",
@@ -97,44 +99,45 @@ export const siteContent: SiteContent = {
     },
     {
       id: "about",
-      navLabel: "About",
-      eyebrow: "CHAPTER 02 / LEARNING OUT LOUD",
-      yearLabel: "2020-2024",
-      title: "CURIOSITY\nBECAME A\nCOMPASS",
+      navLabel: "about me",
+      eyebrow: "chapter 2 – learning new stuff",
+      yearLabel: "2020–2024",
+      title: "a little about me",
       story:
         "Transitioning out of the pandemic, I learned to explore my opportunities as a student and creator online. In the process, I discovered a love for online creation as well as WEB Development and design, as well as activities like Dance and Stagecraft.",
       theme: "blue",
       image: {
-        label: "Beginning Stagecraft 2024",
+        label: "beginning stagecraft, 2024",
         path: "/images/photos/stagecraft.webp",
-        alt: "Replace with a description of your learning",
+        alt: "Me in beginning stagecraft in 2024",
         aspectRatio: "3/4",
       },
       cameoImage: {
-        label: "My First Programmed Webpage!",
+        label: "my first programmed webpage!",
         path: "/images/photos/first-webpage.webp",
-        alt: "Replace with a small supporting learning photo",
+        alt: "Screenshot of my first programmed webpage",
         aspectRatio: "3/4",
       },
       highlights: ["Digital Art", "Dance", "HTML & CSS"],
     },
     {
       id: "work",
-      navLabel: "Work",
-      eyebrow: "CHAPTER 03 / MAKING THINGS",
-      yearLabel: "2026- FTC ROBOTICS REGIONALS",
-      title: "RECENT\nACTIVITIES\n",
+      navLabel: "what i'm up to",
+      eyebrow: "chapter 3 – making things",
+      yearLabel: "2026 ftc robotics regionals",
+      title: "what i've been up to",
       story:
         "Through my passion in content creation and web development, I branched out my interests in programming in an FTC robotics team, and led as a student leader in multiple Media non-profits.",
       theme: "coral",
       image: {
-        label: "[WORKSPACE PHOTO]",
+        label: "the team!",
         path: "/images/photos/wildcats-2026.webp",
-        alt: "Replace with a description of your workspace photograph",
+        alt: "My FTC robotics team at the 2026 regionals",
         aspectRatio: "16/10",
+        sticker: "/images/decor/holy-moly.webp",
       },
       cameoImage: {
-        label: "OVERVIEW OF MY RECENT ROBOT",
+        label: "overview of my recent robot",
         path: "/images/photos/robot-overview.webp",
         alt: "A picture of my recent robot for the 2026-2027 FTC season",
         aspectRatio: "3/4",
@@ -143,23 +146,23 @@ export const siteContent: SiteContent = {
     },
     {
       id: "present",
-      navLabel: "Contact",
-      eyebrow: "CHAPTER 04 / RIGHT NOW",
-      yearLabel: "PRESENT DAY",
-      title: "THE NEXT\nCHAPTER IS\nOPEN",
+      navLabel: "say hi",
+      eyebrow: "chapter 4 – right now",
+      yearLabel: "present day",
+      title: "currently working on...",
       story:
         "I'm currently exploring new opportunities in content creation, and STEM fields. I'm excited to connect with like-minded individuals and collaborate on projects that make a positive impact.",
       theme: "ink",
       image: {
-        label: "Renfaire 2026",
+        label: "renfaire 2026",
         path: "/images/photos/renfaire.webp",
         alt: "Photo of me at the Renfaire 2026 event, holding a sword.",
         aspectRatio: "4/5",
       },
       cameoImage: {
-        label: "IMAGE OF MY Original Character, Feng",
+        label: "my original character, feng",
         path: "/images/photos/feng.webp",
-        alt: "Replace with a small supporting present-day photo",
+        alt: "Drawing of my original character, Feng",
         aspectRatio: "3/4",
       },
       highlights: ["Digital Art", "AI Crowdfunding", "Machine Learning"],
@@ -176,9 +179,9 @@ export const siteContent: SiteContent = {
       outcome: "Inspired from early 2000s designs, I created an online study tool to help high school students prepare for AP exams through a customizable task list, AI chatbot, and AP score predictor.",
       moreInfoHref: "https://tincozzhao.github.io/Study-Chatbot---Grade-Calculator/",
       image: {
-        label: "[PROJECT IMAGE 01]",
+        label: "2000s style study tool",
         path: "/images/photos/grade-calculator.webp",
-        alt: "Replace with a description of project one",
+        alt: "Screenshot of my 2000s style study tool",
         aspectRatio: "16/10",
       },
     },
@@ -194,7 +197,7 @@ export const siteContent: SiteContent = {
       image: {
         label: "TapTension",
         path: "/images/photos/ai-typing-game.webp",
-        alt: "A Picture of the homescreen of TapTension ",
+        alt: "The home screen of TapTension, my AI typing game",
         aspectRatio: "16/10",
       },
     },
@@ -211,35 +214,35 @@ export const siteContent: SiteContent = {
       image: {
         label: "Robotics Team Photo",
         path: "/images/photos/gamma-rocks.webp",
-        alt: "Replace with a description of project three",
+        alt: "Team photo of FTC team Gamma Rocks",
         aspectRatio: "16/10",
       },
     },
   ],
   album: [
     {
-      label: "Family photo, 2014",
+      label: "family photo, 2014",
       path: "/images/photos/family-2014.webp",
       alt: "A family photo taken at a dinner table in 2014",
       aspectRatio: "3/2",
     },
     {
-      label: "Family trip, 2019",
+      label: "family trip, 2019",
       path: "/images/photos/family-2019.webp",
       alt: "A family photo taken in front of a statue in 2019",
       aspectRatio: "3/4",
     },
     {
-      label: "Playground in China",
+      label: "playground in china",
       path: "/images/photos/china.webp",
       alt: "Three kids playing on a playground in China",
       aspectRatio: "1/1",
     },
   ],
   contact: {
-    eyebrow: "WHAT'S NEXT?",
-    title: "LET'S\nCONNECT.",
-    note: "Questions & Concerns?",
+    eyebrow: "say hi!",
+    title: "let's connect!",
+    note: "questions? just send me an email!",
     emailLabel: "zhaaot@gmail.com",
     socialLinks: [
       {

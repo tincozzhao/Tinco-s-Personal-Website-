@@ -5,7 +5,8 @@
   --aqua-deep: #0679c9;
   --lime: #6fd02c;
   --pearl: #f4fbff;
-  --font-ui: "Segoe UI", "Frutiger", "Frutiger Linotype", "Open Sans Variable", "Trebuchet MS", Tahoma, Geneva, Verdana, sans-serif;
+  --font-ui: "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  --font-heading: "Myriad Pro", "Lucida Grande", Helvetica, Arial, sans-serif;
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -34,7 +35,7 @@ body {
   color: var(--ink);
   background: #0a5fd6;
   font-family: var(--font-ui);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
