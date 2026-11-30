@@ -49,7 +49,7 @@ export function Splash({
         <MonogramOrb text={monogram} size={132} className={styles.splashOrb} />
         <p className={styles.splashName}>{name}</p>
         <button ref={buttonRef} type="button" className={styles.splashButton} onClick={onEnter} onPointerMove={trackGloss}>
-          <span>Enter {name.split(" ")[0]}&apos;s World</span>
+          <span>enter {name.split(" ")[0].toLowerCase()}&apos;s world</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="11" />
             <path d="M10 7.5 15 12l-5 4.5" />
@@ -90,7 +90,7 @@ export function NavBar({
       <a className={styles.brand} href="#home" aria-label={`${name}, back to the top`}>
         <MonogramOrb text={monogram} size={40} />
         <span className={styles.brandText}>
-          <strong>{name.split(" ")[0]}&apos;s World</strong>
+          <strong>{name.split(" ")[0].toLowerCase()}&apos;s world</strong>
           <small>{name}</small>
         </span>
       </a>
@@ -112,7 +112,7 @@ export function NavBar({
         </ul>
       </nav>
       <div className={styles.pageBadge} aria-live="polite">
-        <span>current page</span>
+        <span>you are here:</span>
         <strong>{badge}</strong>
       </div>
     </header>
@@ -137,10 +137,11 @@ export function Hero({
     <section className={styles.hero} id="home" data-section data-year={content.chapters[0].yearLabel} aria-labelledby="hero-name">
       <div className={styles.heroMain}>
         <h1 className={styles.heroName} id="hero-name" data-hero-name>
-          <span className={styles.heroFirst} data-reflect={first}>
-            {first}
+          <span className={styles.heroFirst}>
+            hi, i&apos;m {first.toLowerCase()}!
           </span>
-          {last && <span className={styles.heroLast}>{last}</span>}
+          <span className={styles.heroLast}>welcome to my little corner of the internet :)</span>
+          <span className={styles.srOnly}> ({first} {last})</span>
         </h1>
 
         <GlassPanel className={styles.heroIntro} data-hero-intro>
@@ -150,7 +151,7 @@ export function Hero({
           </span>
           <div>
             <p className={styles.heroIntroLabel}>
-              <AeroIcon name="star" size={18} /> welcome to my homepage
+              <AeroIcon name="star" size={18} /> a little about me
             </p>
             <p className={styles.heroIntroText}>{content.introduction}</p>
           </div>
@@ -160,16 +161,16 @@ export function Hero({
 
         <div className={styles.heroActions} data-hero-intro>
           <GlossyLink href={`#${content.chapters[0].id}`} variant="lime" size="lg" icon="book">
-            Start exploring
+            read my story
           </GlossyLink>
           <GlossyLink href="#projects" variant="aqua" size="lg" icon="folder">
-            Open my projects
+            stuff i&apos;ve made
           </GlossyLink>
         </div>
       </div>
 
       <aside className={styles.heroSide} aria-label="Explore the site" data-float>
-        <AeroWindow title="Explore" icon="monitor" collapsible={false} className={styles.desktopWindow}>
+        <AeroWindow title="quick links" icon="monitor" collapsible={false} className={styles.desktopWindow}>
           <ul className={styles.desktopIcons}>
             {items
               .filter((item) => item.id !== "home")
@@ -215,7 +216,12 @@ export function ChapterSection({
 }) {
   const titleLines = chapter.title.split("\n").filter((line) => line.trim().length > 0);
   const photos: GalleryPhoto[] = [
-    { src: chapter.image.path, alt: chapter.image.alt, caption: `${chapter.yearLabel} · ${chapter.image.label}` },
+    {
+      src: chapter.image.path,
+      alt: chapter.image.alt,
+      caption: `${chapter.yearLabel} · ${chapter.image.label}`,
+      sticker: chapter.image.sticker,
+    },
     { src: chapter.cameoImage.path, alt: chapter.cameoImage.alt, caption: chapter.cameoImage.label },
   ];
 
@@ -244,7 +250,7 @@ export function ChapterSection({
           </h2>
           <p className={styles.chapterStory}>{chapter.story}</p>
           <div className={styles.details}>
-            <p className={styles.detailsLabel}>collected details</p>
+            <p className={styles.detailsLabel}>things i&apos;m into</p>
             <ul className={styles.tagList}>
               {chapter.highlights.map((highlight, highlightIndex) => (
                 <GlossTag key={highlight} index={highlightIndex}>
@@ -272,9 +278,9 @@ export function ProjectsSection({
 }) {
   return (
     <section className={styles.projects} id="projects" data-section data-year={year} aria-labelledby="projects-title">
-      <AeroWindow title="SELECTED MEMORIES / OPEN EACH ENTRY" icon="folder" status={`${projects.length} items`} bodyClassName={styles.projectsBody}>
+      <AeroWindow title="stuff i've made" icon="folder" status={`${projects.length} projects`} bodyClassName={styles.projectsBody}>
         <h2 className={styles.sectionTitle} id="projects-title">
-          Projects &amp; Experiences
+          cool stuff i&apos;ve done
         </h2>
         <ul className={styles.projectGrid}>
           {projects.map((project) => (
@@ -288,7 +294,7 @@ export function ProjectsSection({
               >
                 <span className={styles.projectCardBar}>
                   <AeroIcon name="monitor" size={20} />
-                  ENTRY {project.number}
+                  project #{project.number}
                 </span>
                 <GlossyPhoto
                   src={project.image.path ? asset(thumb(project.image.path)) : ""}
@@ -298,7 +304,7 @@ export function ProjectsSection({
                 <span className={styles.projectTitle}>{project.title}</span>
                 <span className={styles.projectSummary}>{project.summary}</span>
                 <span className={styles.projectOpen}>
-                  read the entry
+                  read more
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 5l7 7-7 7" />
                   </svg>
@@ -318,7 +324,7 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
     <AeroDialog
       open={project !== null}
       onClose={onClose}
-      title={project ? `ENTRY NO. ${project.number} — ${project.title}` : "Project"}
+      title={project ? `project #${project.number} – ${project.title}` : "project"}
       icon="folder"
     >
       {project && (
@@ -333,24 +339,24 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
             )}
             {href && (
               <GlossyLink href={href} external variant="lime" icon="globe" className={styles.projectDetailButton}>
-                Open website
+                check it out!
               </GlossyLink>
             )}
           </div>
           <div className={styles.projectDetailInfo}>
-            <p className={styles.dialogEyebrow}>ENTRY NO. {project.number}</p>
+            <p className={styles.dialogEyebrow}>project #{project.number}</p>
             <h2 className={styles.dialogTitle}>{project.title}</h2>
             <dl className={styles.factGrid}>
               <div>
-                <dt>THE SHORT VERSION</dt>
+                <dt>the short version</dt>
                 <dd>{project.summary}</dd>
               </div>
               <div>
-                <dt>MY ROLE</dt>
+                <dt>what i did</dt>
                 <dd>{project.role}</dd>
               </div>
               <div className={styles.factWide}>
-                <dt>TOOLS</dt>
+                <dt>tools i used</dt>
                 <dd>
                   <ul className={styles.tagList}>
                     {project.tools.map((tool) => (
@@ -360,7 +366,7 @@ export function ProjectDialog({ project, onClose }: { project: Project | null; o
                 </dd>
               </div>
               <div className={styles.factWide}>
-                <dt>OUTCOME</dt>
+                <dt>how it went</dt>
                 <dd>{project.outcome}</dd>
               </div>
             </dl>
@@ -417,8 +423,8 @@ export function ContactSection({ content }: { content: SiteContent }) {
           </ul>
         </div>
         <a className={styles.speechBubble} href="#projects" data-reveal>
-          <span>the next page</span>
-          Check out my current projects and experiences!
+          <span>psst!</span>
+          go check out the stuff i&apos;ve made :)
         </a>
       </AeroWindow>
     </section>
@@ -440,5 +446,23 @@ export function Taskbar({ name, monogram }: { name: string; monogram: string }) 
         {now ? now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : " "}
       </span>
     </footer>
+  );
+}
+
+/* ---------- the very bottom, down on the reef ---------- */
+
+export function BottomSection({ year }: { year?: string }) {
+  return (
+    <section className={styles.bottomWrap} id="bottom" data-section data-year={year} aria-labelledby="bottom-title">
+      <GlassPanel className={styles.bottom} data-reveal>
+        <h2 className={styles.bottomTitle} id="bottom-title">
+          you made it to the bottom :D
+        </h2>
+        <p className={styles.bottomNote}>thanks for stopping by!</p>
+        <GlossyLink href="#home" variant="aqua" icon="home">
+          back to the top
+        </GlossyLink>
+      </GlassPanel>
+    </section>
   );
 }

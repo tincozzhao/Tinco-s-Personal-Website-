@@ -425,3 +425,12 @@
   }
   .window { padding-inline: 0.45rem; padding-bottom: 0.45rem; }
 }
+
+/* Mac OS X Aqua type: regular weights, natural spacing, soft emboss */
+.glossy { font-weight: 400; letter-spacing: normal; }
+.glossy_sm { font-size: 0.85rem; }
+.glossy_lg { font-size: 0.98rem; }
+.tag { font-weight: 400; font-size: 0.86rem; }
+.titleText { font-size: 0.88rem; font-weight: 600; letter-spacing: normal; }
+.titleStatus { font-size: 0.76rem; font-weight: 400; }
+.orbText { font-family: var(--font-heading); }
