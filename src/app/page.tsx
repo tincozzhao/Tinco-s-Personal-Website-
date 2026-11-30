@@ -1,6 +1,6 @@
-import { Storyboard } from "@/components/Storyboard";
+import { AeroWorld } from "@/components/aero/AeroWorld";
 import { siteContent } from "@/content/siteContent";
 
 export default function Home() {
-  return <Storyboard content={siteContent} />;
+  return <AeroWorld content={siteContent} />;
 }

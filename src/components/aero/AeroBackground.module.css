@@ -1,0 +1,312 @@
+/* A fixed, layered little world: sky, sun, clouds, meadow, lake, deep water. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0a5fd6;
+}
+
+.world {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200vh;
+  height: 200lvh;
+  will-change: transform;
+}
+
+/* ---------- sky ---------- */
+
+.sky {
+  position: absolute;
+  inset: 0 0 50%;
+  background:
+    radial-gradient(120% 70% at 78% 6%, rgb(255 255 255 / 35%), transparent 45%),
+    linear-gradient(180deg, #0754c9 0%, #0f78e8 22%, #2b9bf6 45%, #6cc8ff 70%, #c8efff 92%, #e9fbff 100%);
+}
+
+.skyDrift {
+  position: absolute;
+  inset: 0 0 50%;
+  will-change: transform;
+}
+
+.sun {
+  position: absolute;
+  top: 7%;
+  right: 12%;
+  width: 9rem;
+  height: 9rem;
+}
+
+.sunCore {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 14%, rgb(255 255 255 / 85%) 22%, rgb(210 245 255 / 40%) 42%, transparent 68%);
+  animation: sunPulse 7s ease-in-out infinite;
+}
+
+.sunRays {
+  position: absolute;
+  inset: -110%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 22%) 0deg 3deg, transparent 3deg 18deg);
+  mask-image: radial-gradient(circle, #000 8%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 62%);
+  animation: spin 120s linear infinite;
+}
+
+.flare {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 40%), rgb(170 240 255 / 18%) 60%, transparent 72%);
+}
+
+.flareA { width: 2.4rem; height: 2.4rem; left: -60%; top: 120%; }
+.flareB { width: 1.1rem; height: 1.1rem; left: -110%; top: 190%; }
+.flareC { width: 3.6rem; height: 3.6rem; left: -190%; top: 300%; opacity: 0.6; }
+
+.aurora {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 18%;
+  height: 70%;
+  fill: none;
+  filter: blur(1.5px);
+  animation: auroraShift 18s ease-in-out infinite alternate;
+}
+
+.aurora path {
+  stroke: url(#aurora-a);
+  stroke-width: 2.5;
+  opacity: 0.75;
+}
+
+.aurora path:nth-child(3) { stroke-width: 14; opacity: 0.16; }
+.aurora path:nth-child(4) { stroke-width: 1.4; opacity: 0.6; }
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.45;
+}
+
+.orbA {
+  width: 34rem;
+  height: 34rem;
+  left: -10rem;
+  top: -14rem;
+  background: rgb(0 251 255 / 55%);
+  animation: orbFloat 26s ease-in-out infinite alternate;
+}
+
+.orbB {
+  width: 26rem;
+  height: 26rem;
+  right: 20%;
+  top: 30%;
+  background: rgb(30 128 255 / 55%);
+  animation: orbFloat 32s ease-in-out infinite alternate-reverse;
+}
+
+.cloudTrack {
+  position: absolute;
+  inset: 0;
+  width: 400%;
+  animation: drift 260s linear infinite;
+}
+
+.cloud {
+  position: absolute;
+}
+
+.cloudSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cloudFar { opacity: 0.78; filter: blur(0.6px); }
+.cloudNear { opacity: 0.96; }
+
+/* ---------- meadow ---------- */
+
+.hills {
+  position: absolute;
+  left: -2%;
+  width: 104%;
+  top: 24%;
+  height: 22.5%;
+  will-change: transform;
+}
+
+.ridge {
+  fill: none;
+  stroke-width: 3;
+  opacity: 0.8;
+  filter: blur(1.4px);
+}
+
+.tree {
+  transform-box: fill-box;
+}
+
+/* ---------- lake ---------- */
+
+.lake {
+  position: absolute;
+  inset: 45% 0 0;
+  background:
+    linear-gradient(180deg, #8fe6ff 0%, #3cc0f2 3%, #13a1e4 9%, #0a8bd2 18%, #0874bd 34%, #075a9e 62%, #053d78 100%);
+}
+
+.waterline {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: -1.4rem;
+  height: 1.6rem;
+  fill: #8fe6ff;
+  filter: drop-shadow(0 -2px 2px rgb(255 255 255 / 70%));
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14vh;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 14px, rgb(255 255 255 / 35%) 15px, transparent 17px 30px),
+    repeating-linear-gradient(184deg, transparent 0 22px, rgb(255 255 255 / 22%) 23px, transparent 25px 44px);
+  background-size: 240px 100%, 320px 100%;
+  mask-image: linear-gradient(180deg, #000, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  animation: shimmer 12s linear infinite;
+  opacity: 0.8;
+}
+
+.ripple {
+  position: absolute;
+  width: 9rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 70%);
+  opacity: 0;
+  animation: ripple 6s ease-out infinite;
+}
+
+.rippleA { left: 12%; top: 3.5vh; }
+.rippleB { left: 64%; top: 6vh; animation-delay: 2s; }
+.rippleC { left: 38%; top: 9vh; animation-delay: 4s; }
+
+.lotus {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 10px 8px rgb(0 40 80 / 30%));
+  animation: bob 7s ease-in-out infinite;
+}
+
+.lotusA { left: 6%; top: -2vh; width: clamp(5rem, 11vw, 10rem); transform: rotateX(55deg); }
+.lotusB { left: 70%; top: -4vh; width: clamp(4.5rem, 9vw, 8.5rem); animation-delay: -2s; }
+.lotusC { left: 86%; top: 2vh; width: clamp(3.5rem, 6vw, 6rem); animation-delay: -4s; }
+
+.deep {
+  position: absolute;
+  inset: 12% 0 0;
+  overflow: hidden;
+}
+
+.godRays {
+  position: absolute;
+  inset: -10% -20%;
+  background: repeating-linear-gradient(100deg, transparent 0 6%, rgb(190 245 255 / 16%) 7% 9%, transparent 11% 17%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  animation: rays 14s ease-in-out infinite alternate;
+}
+
+.caustics {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 18% at 30% 20%, rgb(255 255 255 / 10%), transparent 70%),
+    radial-gradient(40% 14% at 70% 40%, rgb(255 255 255 / 8%), transparent 70%),
+    radial-gradient(50% 12% at 45% 70%, rgb(140 240 255 / 8%), transparent 70%);
+  animation: caustics 16s ease-in-out infinite alternate;
+}
+
+/* ---------- bubbles ---------- */
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+}
+
+.bubbleLane {
+  position: absolute;
+  bottom: -6rem;
+  width: var(--size);
+  height: var(--size);
+  animation: rise var(--duration) linear var(--delay) infinite;
+}
+
+.bubble {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 95%) 0 7%, rgb(255 255 255 / 0%) 13%),
+    radial-gradient(circle at 70% 78%, rgb(255 255 255 / 45%) 0 5%, transparent 11%),
+    radial-gradient(circle, rgb(255 255 255 / 0%) 56%, rgb(160 240 255 / 28%) 68%, rgb(255 255 255 / 75%) 73%, transparent 75%),
+    conic-gradient(from 200deg, rgb(255 180 240 / 14%), rgb(150 255 230 / 14%), rgb(140 200 255 / 14%), rgb(255 180 240 / 14%));
+  box-shadow: inset 0 0 calc(var(--size) / 5) rgb(255 255 255 / 45%);
+  animation: sway calc(var(--duration) / 3) ease-in-out var(--delay) infinite alternate;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sunPulse { 50% { transform: scale(1.08); opacity: 0.9; } }
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes auroraShift { to { transform: translateX(-4%) translateY(3%) scaleY(1.15); } }
+@keyframes orbFloat { to { transform: translate(18rem, 8rem); } }
+@keyframes shimmer { to { background-position: 240px 0, -320px 0; } }
+@keyframes ripple {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes bob { 50% { translate: 0 -6px; rotate: 2deg; } }
+@keyframes rays { to { transform: translateX(6%) skewX(-4deg); opacity: 0.7; } }
+@keyframes caustics { to { transform: translate(-4%, 3%) scale(1.08); } }
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(calc(-100vh - 12rem)); opacity: 0; }
+}
+@keyframes sway { to { transform: translateX(var(--sway)); } }
+
+@media (max-width: 760px) {
+  .sun { width: 6rem; height: 6rem; right: 8%; top: 5%; }
+  .hills { top: 28%; height: 18.5%; }
+  .cloudTrack { width: 700%; }
+  .bubbleLane:nth-child(n + 10) { display: none; }
+  .orbA { width: 20rem; height: 20rem; }
+  .orbB { width: 16rem; height: 16rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunCore, .sunRays, .aurora, .orb, .cloudTrack, .shimmer, .ripple,
+  .lotus, .godRays, .caustics, .bubble, .bubbleLane {
+    animation: none !important;
+  }
+  .ripple { opacity: 0; }
+  .bubbleLane { bottom: auto; top: calc(20% + var(--size) * 3); opacity: 0.7; }
+  .bubbleLane:nth-child(n + 7) { display: none; }
+}

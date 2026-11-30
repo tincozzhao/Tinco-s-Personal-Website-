@@ -1,22 +1,19 @@
 :root {
-  --sage: #c5ccb8;
-  --dusty-pink: #e8c8d0;
-  --cream: #f8f4ef;
-  --warm-ivory: #f5efe8;
-  --soft-beige: #e9e2d8;
-  --muted-olive: #747d63;
-  --faded-rose: #c996a4;
-  --lily-white: #fffdf9;
-  --ink: #4c4a43;
-  --ink-soft: #716d64;
-  --ivory: var(--warm-ivory);
-  --paper: var(--cream);
-  --headline: "Cormorant Garamond", Georgia, serif;
-  --body: "DM Sans Variable", "Helvetica Neue", sans-serif;
-  --hand: "Caveat Variable", "Bradley Hand", cursive;
-  --space-page: clamp(1rem, 4vw, 4rem);
-  --shadow-paper: 0 18px 50px rgb(76 74 67 / 12%);
-  --shadow-photo: 0 14px 30px rgb(76 74 67 / 18%);
+  --ink: #0b3352;
+  --ink-soft: #2f5c7a;
+  --aqua: #19b5f0;
+  --aqua-deep: #0679c9;
+  --lime: #6fd02c;
+  --pearl: #f4fbff;
+  --font-ui: "Segoe UI", "Frutiger", "Frutiger Linotype", "Open Sans Variable", "Trebuchet MS", Tahoma, Geneva, Verdana, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --glow-inset: inset 0 0 20px rgb(148 246 255 / 40%);
+  --glow-rim: 0 0 10px 2px rgb(255 255 255 / 40%);
+  --text-glow: 0 1px 2px rgb(0 45 90 / 65%), 0 0 12px rgb(255 255 255 / 45%);
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: light;
 }
 
 * {
@@ -27,15 +24,18 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
   overflow-x: hidden;
   color: var(--ink);
-  background: var(--soft-beige);
-  font-family: var(--body);
-  font-size: 16px;
+  background: #0a5fd6;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -48,24 +48,99 @@ a {
 
 button {
   border: 0;
+  background: none;
 }
 
 a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+}
+
 ::selection {
-  color: var(--ink);
-  background: var(--dusty-pink);
+  color: #fff;
+  background: #1aa3ec;
 }
 
 :focus-visible {
-  outline: 3px solid var(--faded-rose);
-  outline-offset: 4px;
+  outline: 3px solid #ffcf33;
+  outline-offset: 3px;
+}
+
+/* Vista-style scrollbars where supported */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #5bc6f5 rgb(255 255 255 / 35%);
+}
+
+/* ---------- tooltips (any element with data-tip) ---------- */
+
+[data-tip] { position: relative; }
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 4px;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #8fb7d2;
+  background: linear-gradient(180deg, #ffffff, #e4f2fb);
+  box-shadow: 0 4px 10px rgb(0 40 80 / 25%);
+  color: #22445c;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-shadow: none;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, translate 0.18s ease;
+  transition-delay: 0s;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0.35s;
+}
+
+@media (hover: none) {
+  [data-tip]::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* welcome screen state (classes set before paint in layout.tsx) */
+html.entered [data-splash] {
+  display: none;
+}
+
+html.splash-open body {
+  overflow: hidden;
+}
+
+/* while the welcome screen is up, only the scenery shows behind it */
+html:not(.entered) body:has([data-splash]) main,
+html:not(.entered) body:has([data-splash]) header,
+html:not(.entered) body:has([data-splash]) footer {
+  visibility: hidden;
 }

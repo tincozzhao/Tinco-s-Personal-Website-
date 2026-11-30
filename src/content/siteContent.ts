@@ -1,8 +1,11 @@
 /**
- * This is the only file you need to edit when replacing the demo story.
+ * This is the only file you need to edit to change the text or photos.
  *
- * Add real image files under /public/images and replace a placeholder path
- * such as "" with "/images/my-photo.jpg". Keep alt text descriptive.
+ * Photos live in /public/images/photos as optimized .webp files, each with a
+ * small "-sm.webp" twin used for thumbnails. To add one, export it at about
+ * 1600px on the long edge (plus a 640px "-sm" copy) and point `path` at it,
+ * e.g. "/images/photos/my-photo.webp". Empty paths render a placeholder frame.
+ * Keep alt text descriptive.
  */
 
 export type Theme = "ivory" | "blue" | "coral" | "ink";
@@ -51,6 +54,8 @@ export interface SiteContent {
   scrollPrompt: string;
   chapters: Chapter[];
   projects: Project[];
+  /** Extra photos that only appear in the Photo Gallery. */
+  album: ImagePlaceholder[];
   contact: {
     eyebrow: string;
     title: string;
@@ -78,13 +83,13 @@ export const siteContent: SiteContent = {
       theme: "ivory",
       image: {
         label: "Me at local boba shop",
-        path: "/boba.JPG",
+        path: "/images/photos/boba.webp",
         alt: "Replace with a description of your childhood photograph",
         aspectRatio: "4/5",
       },
       cameoImage: {
         label: "Little me in Hangzhou, China",
-        path: "/3159.JPG",
+        path: "/images/photos/little-me.webp",
         alt: "Picture of me as a child in Hangzhou, China",
         aspectRatio: "3/4",
       },
@@ -101,13 +106,13 @@ export const siteContent: SiteContent = {
       theme: "blue",
       image: {
         label: "Beginning Stagecraft 2024",
-        path: "/stagecraft.jpg",
+        path: "/images/photos/stagecraft.webp",
         alt: "Replace with a description of your learning",
         aspectRatio: "3/4",
       },
       cameoImage: {
         label: "My First Programmed Webpage!",
-        path: "/firstwebpage.png",
+        path: "/images/photos/first-webpage.webp",
         alt: "Replace with a small supporting learning photo",
         aspectRatio: "3/4",
       },
@@ -124,13 +129,13 @@ export const siteContent: SiteContent = {
       theme: "coral",
       image: {
         label: "[WORKSPACE PHOTO]",
-        path: "/2026.JPG",
+        path: "/images/photos/wildcats-2026.webp",
         alt: "Replace with a description of your workspace photograph",
         aspectRatio: "16/10",
       },
       cameoImage: {
         label: "OVERVIEW OF MY RECENT ROBOT",
-        path: "/robotoverview.png",
+        path: "/images/photos/robot-overview.webp",
         alt: "A picture of my recent robot for the 2026-2027 FTC season",
         aspectRatio: "3/4",
       },
@@ -147,13 +152,13 @@ export const siteContent: SiteContent = {
       theme: "ink",
       image: {
         label: "Renfaire 2026",
-        path: "/renfaire.PNG",
+        path: "/images/photos/renfaire.webp",
         alt: "Photo of me at the Renfaire 2026 event, holding a sword.",
         aspectRatio: "4/5",
       },
       cameoImage: {
         label: "IMAGE OF MY Original Character, Feng",
-        path: "/feng.png",
+        path: "/images/photos/feng.webp",
         alt: "Replace with a small supporting present-day photo",
         aspectRatio: "3/4",
       },
@@ -172,7 +177,7 @@ export const siteContent: SiteContent = {
       moreInfoHref: "https://tincozzhao.github.io/Study-Chatbot---Grade-Calculator/",
       image: {
         label: "[PROJECT IMAGE 01]",
-        path: "/gradecalculator.png",
+        path: "/images/photos/grade-calculator.webp",
         alt: "Replace with a description of project one",
         aspectRatio: "16/10",
       },
@@ -188,7 +193,7 @@ export const siteContent: SiteContent = {
       moreInfoHref: "",
       image: {
         label: "TapTension",
-        path: "/AITypingGame.png",
+        path: "/images/photos/ai-typing-game.webp",
         alt: "A Picture of the homescreen of TapTension ",
         aspectRatio: "16/10",
       },
@@ -205,10 +210,30 @@ export const siteContent: SiteContent = {
       moreInfoHref: "",
       image: {
         label: "Robotics Team Photo",
-        path: "/gamma.JPG",
+        path: "/images/photos/gamma-rocks.webp",
         alt: "Replace with a description of project three",
         aspectRatio: "16/10",
       },
+    },
+  ],
+  album: [
+    {
+      label: "Family photo, 2014",
+      path: "/images/photos/family-2014.webp",
+      alt: "A family photo taken at a dinner table in 2014",
+      aspectRatio: "3/2",
+    },
+    {
+      label: "Family trip, 2019",
+      path: "/images/photos/family-2019.webp",
+      alt: "A family photo taken in front of a statue in 2019",
+      aspectRatio: "3/4",
+    },
+    {
+      label: "Playground in China",
+      path: "/images/photos/china.webp",
+      alt: "Three kids playing on a playground in China",
+      aspectRatio: "1/1",
     },
   ],
   contact: {
